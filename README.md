@@ -1,7 +1,13 @@
 # VideoVault — Plataforma de Vídeos con Next.js 16 + RustFS S3 + MongoDB
 
-[![pipeline status](https://gitlab.codecrypto.academy/simeonvega24/1.3.90-videos/badges/main/pipeline.svg)](https://gitlab.codecrypto.academy/simeonvega24/1.3.90-videos/-/pipelines)
-[![coverage report](https://gitlab.codecrypto.academy/simeonvega24/1.3.90-videos/badges/main/coverage.svg)](https://gitlab.codecrypto.academy/simeonvega24/1.3.90-videos/-/graphs/main/charts)
+[![CI](https://github.com/IOTDEV2411/videovault-nextjs-s3-mongodb/actions/workflows/ci.yml/badge.svg)](https://github.com/IOTDEV2411/videovault-nextjs-s3-mongodb/actions/workflows/ci.yml)
+![cobertura](https://img.shields.io/badge/cobertura_de_l%C3%ADneas-89.15%25-brightgreen)
+
+> Proyecto del máster **MISEIA** (CodeCrypto Academy). Este repositorio es la versión de
+> portafolio: el desarrollo y la evaluación se hicieron en el GitLab del curso, cuyo pipeline
+> ([`.gitlab-ci.yml`](.gitlab-ci.yml)) se conserva; aquí la CI corre en GitHub Actions
+> ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), incluyendo el E2E real contra
+> RustFS `1.0.7` y MongoDB en Docker.
 
 Plataforma full-stack de **gestión y reproducción de vídeos** donde los binarios se suben directamente desde el navegador a almacenamiento compatible con S3 (**RustFS 1.0.7**) mediante **URLs prefirmadas temporales**, mientras los metadatos, usuarios, búsquedas y estadísticas agregadas viven en **MongoDB** (driver nativo).
 
@@ -269,13 +275,3 @@ npm run build
 - **Benchmarks cuantitativos (2 pasadas):** [docs/benchmarks.md](docs/benchmarks.md)
 - **Uso de IA y revisión crítica:** [docs/uso-de-ia.md](docs/uso-de-ia.md)
 - **Especificación operativa:** [AGENTS.md](AGENTS.md)
-
-<!-- BEGIN cc:que-se-valora -->
-¡Hola! Aquí te explico qué miraremos con lupa cuando corrijamos tu proyecto de "Videos".
-
-## 📋 Qué se valora
-
-Nos fijaremos, **lo que más pesa**, en que tu aplicación funcione correctamente y cumpla con todo lo que se pide en el enunciado. También es **importante** que tu código esté bien escrito, sea fácil de entender y que la estructura general de tu proyecto sea sólida. El vídeo demo es **importante** porque nos ayuda a ver cómo funciona tu aplicación y qué has conseguido. Finalmente, le daremos un **peso menor** a cómo has documentado tus decisiones y el porqué de algunas elecciones que hayas hecho.
-
-Recuerda que el enunciado del proyecto es la guía principal y la evaluación no te penalizará por cosas que no se pidan explícitamente allí.
-<!-- END cc:que-se-valora -->

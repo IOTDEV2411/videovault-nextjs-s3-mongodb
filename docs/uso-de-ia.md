@@ -2,7 +2,7 @@
 
 ## 1. Herramienta, modelo y metodología
 
-- **Entorno y modelo:** **Antigravity CLI** con **Gemini Neon XHigh**, operando en **modo manual spec-first en 6 fases** (con aprobación explícita antes de cada bloque de modificaciones sobre el proyecto).
+- **Agente, entorno y modelo:** **Antigravity** (**Antigravity CLI**) con **Gemini Neon XHigh**, operando en **modo manual spec-first en 6 fases** (con aprobación explícita antes de cada bloque de modificaciones sobre el proyecto).
 - **Flujo de trabajo aplicado:**
   1. **Fase 1 (solo lectura):** inspección real del repositorio, Git, Node `v24.18.0`, MongoDB local, Docker Desktop, imagen `rustfs/rustfs:1.0.7` y puertos ocupados antes de escribir una sola línea.
   2. **Fase 2:** scaffolding aislado en `%TEMP%`, auditoría de dependencias y lectura literal de `node_modules/next/dist/docs/` (`next@16.5.3`) para verificar contratos reales.
@@ -10,6 +10,7 @@
   4. **Fase 4:** `proxy.ts`, helpers HTTP/CSRF, 10 API Routes, `AuthContext`, UI oscura VideoVault y tests de integración de rutas (`60/60`).
   5. **Fase 5:** verificación real contra `videovault-rustfs` (`rustfs/rustfs:1.0.7`) + `next start`, prueba de mutación manual (`3/3`), benchmark en 2 pasadas y `.gitlab-ci.yml` (`tags: [cloudrun]`).
   6. **Fase 6:** ADRs, `docs/benchmarks.md`, `docs/uso-de-ia.md`, `README.md` (preservando byte a byte `cc:que-se-valora`) y auditoría final.
+  7. **Portafolio en GitHub:** preparación de copia limpia con `publicar-github.sh`, pipeline de GitHub Actions (`.github/workflows/ci.yml`) ejecutando `verify` + `e2e` real con Docker (RustFS `1.0.7` + MongoDB) y adaptación del `README.md` para GitHub.
 
 ---
 
