@@ -1,0 +1,38 @@
+stages:
+  - verify
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  MONGOMS_DOWNLOAD_DIR: "$CI_PROJECT_DIR/.cache/mongodb-binaries"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+verify:
+  stage: verify
+  tags:
+    - cloudrun
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+      - .cache/mongodb-binaries/
+  script:
+    - node -v
+    - npm -v
+    - mkdir -p "$MONGOMS_DOWNLOAD_DIR"
+    - npm ci
+    - npm run lint
+    - npm run typecheck
+    - npm run test:coverage
+    - npm run build
+  coverage: '/Lines\s*:\s*(\d+(?:\.\d+)?)%/'
+  artifacts:
+    when: always
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml
+    paths:
+      - coverage/cobertura-coverage.xml
+    expire_in: 1 week
